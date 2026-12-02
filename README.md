@@ -73,7 +73,7 @@ public sealed record EmailResult
     public string? Provider { get; init; }
     public int? StatusCode { get; init; }
     public TimeSpan? RetryAfter { get; init; }
-    public string? CirreumelationId { get; init; }
+    public string? CorrelationId { get; init; }
     public IList<string> ValidationErrors { get; init; } = new List<string>();
 }
 ```

@@ -56,7 +56,7 @@ public sealed record EmailMessage {
 	public IList<string> Categories { get; init; } = [];
 
 	/// <summary>
-	/// Provider-agnostic custom properties for webhook Cirreumelation, metadata, etc.
+	/// Provider-agnostic custom properties for webhook correlation, metadata, etc.
 	/// </summary>
 	public IDictionary<string, string> CustomArgs { get; init; } = new Dictionary<string, string>();
 

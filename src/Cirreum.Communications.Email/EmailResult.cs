@@ -41,9 +41,9 @@ public sealed record EmailResult {
 	public TimeSpan? RetryAfter { get; init; }
 
 	/// <summary>
-	/// Cirreumelation id for cross-system tracing.
+	/// Correlation id for cross-system tracing.
 	/// </summary>
-	public string? CirreumelationId { get; init; }
+	public string? CorrelationId { get; init; }
 
 	/// <summary>
 	/// Validation errors captured when validate-only flows are used, or when provider rejects before enqueue.
