@@ -11,8 +11,8 @@ public readonly record struct EmailAddress(string Address, string? Name = null) 
 	/// Returns a string representation of the object, displaying the name and address if both are available,  or just the
 	/// address if the name is not specified.
 	/// </summary>
-	/// <returns>A string in the format "Name &lt;Address&gt;" if the name is not null or whitespace;  otherwise, the address.</returns>
-	public override string ToString() => string.IsNullOrWhiteSpace(this.Name) ? this.Address : $"{this.Name} <{this.Address}>";
+	/// <returns>A string in the format "Name &lt;Address&gt;" if the name is not null or whitespace;  otherwise, the address. Empty for a default value.</returns>
+	public override string ToString() => string.IsNullOrWhiteSpace(this.Name) ? this.Address ?? "" : $"{this.Name} <{this.Address}>";
 
 	/// <summary>
 	/// Determines whether the specified string is a valid email address.

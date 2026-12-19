@@ -86,7 +86,8 @@ public sealed record EmailMessage {
 	public IList<EmailAttachment> Attachments { get; init; } = [];
 
 	/// <summary>
-	/// Optional unique key used to deduplicate retry attempts across providers.
+	/// Optional unique key that identifies this send, for providers that support deduplication. Setting it does not
+	/// prevent a duplicate when the provider does not support it.
 	/// </summary>
 	public string? IdempotencyKey { get; init; }
 

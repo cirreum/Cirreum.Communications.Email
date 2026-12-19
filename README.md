@@ -148,16 +148,13 @@ This package contains only abstractions and models. To send emails, you'll need 
 
 ### Dependency Injection
 
-Register your chosen email provider in your application startup:
+Register your chosen email provider in your application startup, as that provider's README describes. Then take
+`IEmailService` as a constructor parameter.
 
-```csharp
-// Example with SendGrid provider
-builder.AddSendGridEmailClient("Default", settings =>
-{
-    settings.ApiKey = configuration["SendGrid:ApiKey"]!;
-    settings.DefaultFrom = new EmailAddress("noreply@company.com", "Company Notifications");
-});
-```
+### Failures
+
+A message that fails validation, or that the provider refuses, comes back as a result with `Success` set to `false`.
+It is not thrown, so check the result. A cancelled send throws `OperationCanceledException`.
 
 ### Basic Usage
 
@@ -183,6 +180,10 @@ public class NotificationService
         };
 
         var result = await _emailService.SendEmailAsync(message);
+        if (!result.Success)
+        {
+            Console.WriteLine($"Failed to send: {result.ErrorMessage}");
+        }
     }
 }
 ```
@@ -278,7 +279,7 @@ var validEmails = response.Results.Where(r => r.Success).Select(r => r.EmailAddr
 - **Validation mode**: Test email formatting and templates without sending
 - **Custom headers & metadata**: Categories, headers, custom args, reply-to
 - **Priority levels**: Standard priority mapping (Low, Normal, High)
-- **Idempotency & scheduling**: Support for deduplication and scheduled sends
+- **Idempotency & scheduling**: An idempotency key, for providers that support deduplication, and scheduled sends
 - **Detailed results**: Provider info, status codes, retry-after, validation errors
 - **Provider agnostic**: Works with any email provider implementation
 

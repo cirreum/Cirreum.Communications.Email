@@ -11,6 +11,21 @@ Releases up to and including 1.0.113 predate this file and are not recorded here
 
 ## [Unreleased]
 
+### Breaking
+
+- Targets `net11.0` only. `net10.0` applications stay on 1.x. See [MIGRATION-v2.md](MIGRATION-v2.md).
+
+### Changed
+
+- The `IEmailService` documentation now says that a message that fails validation, or that the provider
+  refuses, is returned as an unsuccessful result. It said that validation failures are thrown.
+- The `EmailMessage.IdempotencyKey` documentation says that deduplication depends on the provider.
+
+### Fixed
+
+- `ToString()` on a default `EmailAddress` returns an empty string instead of null.
+- The README no longer shows a registration sample that belongs to a provider package.
+
 ## [1.0.114] - 2026-12-02
 
 ### Breaking
